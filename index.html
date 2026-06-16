@@ -1,0 +1,183 @@
+<!--<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Backend Website</title>
+
+   
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <form method="post">
+
+       <input name="blog-topic" type="text" placeholder="Enter blog topic"><br><br>
+
+       <input name="keywords" type="text" placeholder="Enter keywords">
+
+       <br>
+
+       <label>Choose the tone of your blog</label><br>
+
+       <select>
+
+         <option>Funny</option>
+
+         <option>Creative</option>
+
+         <option>informative</option>
+
+         <option>Casual</option>
+
+       </select>
+
+       <br><br>
+
+       <label>Select the length of Blog</label><br>
+
+       <select>
+
+         <option>Short (300 words)</option>
+
+         <option>Medium (500 words)</option>
+
+         <option>Long(1000+)</option>
+
+       </select><br>
+
+       <button>Submit</button>
+
+    </form><br>
+
+    <div class="blog-output">
+
+    {{ result }}
+
+</div>
+
+
+
+</body>
+
+</html> 
+
+
+
+<!--<form method="post">
+    <label>Blog Topic</label>
+    <input name="blogtopic" type="text" placeholder="Enter blog topic">
+    
+    <label>Keywords</label>
+    <input name="keywords" type="text" placeholder="Enter keywords">
+    
+    <label>Choose the tone of your blog</label>
+    <select name="tone">
+        <option>Funny</option>
+        <option>Creative</option>
+        <option>Informative</option>
+        <option>Casual</option>
+    </select>
+    
+    <label>Select the length of Blog</label>
+    <select name="Lengthofblog">
+        <option>Short (300 words)</option>
+        <option>Medium (500 words)</option>
+        <option>Long (1000+ words)</option>
+    </select>
+    
+    <button type="submit">Generate Masterpiece</button>
+</form>
+
+<div class="blog-output">
+    {{ result }}
+</div>-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Blog Generator Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- 1. TOP PREMIUM HEADER -->
+    <header class="app-header">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>BlogStudio</span>
+        </div>
+        <div class="status-badge">
+            <span class="pulse-dot"></span>
+             Live Blog Generator
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="main-wrapper">
+        
+        <!-- LEFT PANEL: FORM -->
+        <div class="left-column">
+            <div class="panel-header">
+                <h2>Configuration</h2>
+                <p>Customize your blog preferences below</p>
+            </div>
+            
+            <form method="post">
+                <label>Blog Topic</label>
+                <input name="blogtopic" type="text" placeholder="e.g., Future of Artificial Intelligence" required>
+                
+                <label>Keywords</label>
+                <input name="keywords" type="text" placeholder="e.g., tech, trends, automation" required>
+                
+                <label>Choose the tone of your blog</label>
+                <select name="tone">
+                    <option>Funny</option>
+                    <option>Creative</option>
+                    <option>Informative</option>
+                    <option>Casual</option>
+                </select>
+                
+                <label>Select the length of Blog</label>
+                <select name="Lengthofblog" required>
+                    <option>Short (300 words)</option>
+                    <option>Medium (500 words)</option>
+                    <option>Long (1000 words)</option>
+                </select>
+                
+                <button type="submit">Generate Blog</button>
+            </form>
+        </div>
+
+        <!-- RIGHT PANEL: CONTENT WORKSPACE -->
+        <div class="right-column">
+            <div class="panel-header-right">
+                <h2>Your Blog is here</h2>
+            </div>
+
+            {% if result %}
+                <div class="blog-output">
+                    {{ result | safe}}
+                </div>
+            {% else %}
+                <div class="placeholder-text">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <p>Your generated masterpiece will appear here...</p>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>
